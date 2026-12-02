@@ -1,4 +1,8 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api'
+const PRODUCTION_API_BASE = 'https://order-app-backend-rl49.onrender.com/api'
+
+const API_BASE = import.meta.env.PROD
+  ? PRODUCTION_API_BASE
+  : (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api')
 
 async function request(path, options = {}) {
   let response
